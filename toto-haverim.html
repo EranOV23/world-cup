@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>טוטו החברים · ספר השיאים 2012–2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Suez+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pitch:#082b20;
+    --pitch-2:#0c3527;
+    --panel:#0f3e2e;
+    --panel-2:#114734;
+    --line:rgba(245,240,226,.12);
+    --line-strong:rgba(245,240,226,.22);
+    --gold:#ecc05c;
+    --gold-2:#caa03f;
+    --gold-soft:rgba(236,192,92,.14);
+    --cream:#f5f0e2;
+    --sage:#8fb7a2;
+    --sage-dim:#6f9a85;
+    --verm:#e06a45;
+    --verm-soft:rgba(224,106,69,.16);
+    --sky:#7fc7c0;
+    --shadow:0 18px 50px rgba(0,0,0,.45);
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 620px at 50% -180px, rgba(236,192,92,.10), transparent 60%),
+      repeating-linear-gradient(180deg, var(--pitch) 0 56px, var(--pitch-2) 56px 112px),
+      var(--pitch);
+    color:var(--cream);
+    font-family:'Heebo', system-ui, 'Segoe UI', Arial, sans-serif;
+    font-weight:400;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;letter-spacing:.5px}
+  .display{font-family:'Suez One', 'Heebo', Georgia, serif;font-weight:400;letter-spacing:0}
+
+  /* ---------- HERO ---------- */
+  header.hero{position:relative;padding:62px 0 30px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;top:-160px;right:50%;transform:translateX(50%);
+    width:560px;height:560px;border:1px solid var(--line);border-radius:50%;opacity:.5;
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    color:var(--gold);font-weight:700;letter-spacing:2.5px;font-size:13px;
+    text-transform:none;margin-bottom:14px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+  h1.title{
+    font-family:'Suez One', serif;font-size:clamp(48px,9vw,104px);line-height:.92;
+    margin:0 0 8px;letter-spacing:-1px;
+    background:linear-gradient(180deg,#fff7e6,#ecc05c 70%,#b98a2c);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 2px 0 rgba(0,0,0,.12);
+  }
+  .lede{color:var(--sage);font-size:clamp(15px,2.2vw,20px);max-width:560px;margin:0 0 30px;font-weight:300}
+  .lede b{color:var(--cream);font-weight:700}
+
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:stretch}
+  @media(max-width:760px){.hero-grid{grid-template-columns:1fr}}
+
+  .scoreboard{
+    background:linear-gradient(180deg,var(--panel),var(--pitch-2));
+    border:1px solid var(--line-strong);border-radius:18px;
+    box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.05);
+    padding:24px;display:flex;justify-content:space-around;gap:10px;
+  }
+  .stat{text-align:center;flex:1}
+  .stat .v{font-family:'Suez One',serif;font-size:clamp(38px,7vw,62px);line-height:1;color:var(--cream)}
+  .stat .l{color:var(--sage);font-size:13px;font-weight:500;margin-top:8px;letter-spacing:.5px}
+  .stat + .stat{border-inline-start:1px solid var(--line)}
+
+  .champ-card{
+    position:relative;border-radius:18px;padding:24px 24px 22px;overflow:hidden;
+    background:
+      radial-gradient(420px 200px at 90% -40px, var(--gold-soft), transparent 60%),
+      linear-gradient(180deg,var(--panel-2),var(--pitch-2));
+    border:1px solid var(--gold);
+    box-shadow:var(--shadow);
+  }
+  .champ-card .ribbon{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:800;font-size:13px;letter-spacing:1px;margin-bottom:6px}
+  .champ-card .who{font-family:'Suez One',serif;font-size:clamp(34px,6vw,52px);line-height:1;margin:6px 0 2px;color:#fff}
+  .champ-card .where{color:var(--sage);font-size:15px}
+  .champ-card .trophy{position:absolute;inset-inline-start:18px;bottom:14px;opacity:.9}
+  .champ-card .crowns{margin-top:14px;display:flex;flex-wrap:wrap;gap:7px}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;
+    padding:5px 11px;border-radius:999px;border:1px solid var(--line-strong);color:var(--cream);
+    background:rgba(255,255,255,.03)
+  }
+  .pill.gold{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:46px 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+  .sec-head .idx{font-family:'Suez One',serif;color:var(--gold-2);font-size:18px;opacity:.85}
+  h2{font-family:'Suez One',serif;font-size:clamp(26px,4.5vw,40px);margin:0;color:var(--cream);letter-spacing:-.5px}
+  .sec-sub{color:var(--sage);max-width:640px;margin:6px 0 26px;font-weight:300;font-size:15.5px}
+  .rule{height:1px;background:var(--line);margin:0 0 28px}
+
+  /* ---------- HONOR ROLL ---------- */
+  .honor{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+  .htile{
+    background:linear-gradient(180deg,var(--panel),var(--pitch-2));
+    border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;position:relative;
+    transition:transform .25s ease, border-color .25s ease;cursor:pointer;
+  }
+  .htile:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .htile .nm{font-family:'Suez One',serif;font-size:24px;color:var(--cream)}
+  .htile .ti{margin-top:6px;color:var(--sage);font-size:13px}
+  .htile .stars{margin-top:12px;display:flex;gap:4px}
+  .htile.lead{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold-soft)}
+  .htile .crown{position:absolute;inset-inline-start:16px;top:16px;opacity:.85}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline-wrap{position:relative}
+  .spine{position:absolute;top:30px;inset-inline:8px;height:2px;background:linear-gradient(90deg,transparent,var(--line-strong),transparent)}
+  .timeline{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .timeline::-webkit-scrollbar{height:8px}
+  .timeline::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:99px}
+  .tcard{
+    scroll-snap-align:start;flex:0 0 240px;background:linear-gradient(180deg,var(--panel),var(--pitch-2));
+    border:1px solid var(--line);border-radius:16px;padding:16px;position:relative;
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .tcard::before{content:"";position:absolute;top:-14px;inset-inline-start:50%;transform:translateX(50%);width:11px;height:11px;border-radius:50%;background:var(--pitch);border:2px solid var(--gold)}
+  .tcard:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:var(--shadow)}
+  .tcard .yr{font-family:'Suez One',serif;font-size:30px;color:var(--cream);line-height:1}
+  .tcard .kind{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;letter-spacing:1px;padding:2px 9px;border-radius:99px;border:1px solid var(--line-strong);color:var(--sage)}
+  .tcard .kind.mon{color:var(--gold);border-color:var(--gold)}
+  .podium{margin-top:14px;display:flex;flex-direction:column;gap:7px}
+  .prow{display:flex;align-items:center;gap:9px;background:none;border:0;color:inherit;font:inherit;padding:5px 7px;border-radius:9px;cursor:pointer;text-align:start;width:100%;transition:background .18s}
+  .prow:hover{background:rgba(255,255,255,.05)}
+  .medal{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#1c1206;flex:0 0 auto}
+  .m1{background:linear-gradient(180deg,#f6d878,#d3a13a)}
+  .m2{background:linear-gradient(180deg,#e6e9ee,#aab2bd)}
+  .m3{background:linear-gradient(180deg,#e0a878,#b27a45)}
+  .prow .pn{font-weight:600;font-size:15px}
+
+  /* ---------- LEADERBOARD ---------- */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  .tab{
+    appearance:none;border:1px solid var(--line-strong);background:rgba(255,255,255,.02);
+    color:var(--sage);font:inherit;font-weight:700;font-size:14px;padding:9px 15px;border-radius:11px;
+    cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .2s;
+  }
+  .tab:hover{color:var(--cream);border-color:var(--line-strong)}
+  .tab[aria-selected="true"]{background:var(--gold);color:#23170a;border-color:var(--gold)}
+  .tab .ic{width:15px;height:15px;display:inline-block}
+
+  .lb-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+  .hint{color:var(--sage);font-size:13.5px;font-weight:300}
+  .hint b{color:var(--cream);font-weight:600}
+  .toggle{display:inline-flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden}
+  .toggle button{appearance:none;border:0;background:transparent;color:var(--sage);font:inherit;font-weight:700;font-size:13px;padding:8px 13px;cursor:pointer;transition:all .18s}
+  .toggle button[aria-pressed="true"]{background:rgba(255,255,255,.08);color:var(--cream)}
+
+  .board{position:relative;margin-top:14px;transition:height .45s cubic-bezier(.2,.7,.2,1)}
+  .lrow{
+    position:absolute;inset-inline:0;top:0;display:grid;
+    grid-template-columns:34px 132px 1fr 64px;align-items:center;gap:12px;
+    height:50px;padding:0 6px;border-radius:12px;cursor:pointer;
+    transition:transform .5s cubic-bezier(.2,.7,.2,1), background .2s;
+    will-change:transform;background:transparent;border:0;color:inherit;font:inherit;text-align:start;width:100%;
+  }
+  .lrow:hover{background:rgba(255,255,255,.04)}
+  .lrow .rk{font-family:'Suez One',serif;font-size:18px;color:var(--sage-dim);text-align:center}
+  .lrow.top1 .rk{color:var(--gold)}
+  .lrow .who{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lrow.top1 .who{color:#fff}
+  .track{position:relative;height:13px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+  .fill{position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:99px;transition:width .55s cubic-bezier(.2,.7,.2,1), background .3s}
+  .lrow .val{font-variant-numeric:tabular-nums;font-weight:800;font-size:16px;text-align:start}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px;color:var(--sage);font-size:13px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+  /* ---------- PREDICTIONS ---------- */
+  .preds{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:680px){.preds{grid-template-columns:1fr}}
+  .predcard{background:linear-gradient(180deg,var(--panel),var(--pitch-2));border:1px solid var(--line);border-radius:16px;padding:20px}
+  .predcard h3{margin:0 0 4px;font-family:'Suez One',serif;font-size:21px;color:var(--cream)}
+  .predcard .ph{color:var(--sage);font-size:13px;margin-bottom:14px}
+  .pbar{display:grid;grid-template-columns:96px 1fr 26px;align-items:center;gap:10px;margin:7px 0}
+  .pbar .nm{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pbar .pt{position:relative;height:11px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+  .pbar .pf{position:absolute;inset-block:0;inset-inline-start:0;border-radius:99px;background:linear-gradient(90deg,var(--gold-2),var(--gold))}
+  .pbar.zero .pf{background:rgba(255,255,255,.12)}
+  .pbar .pc{font-variant-numeric:tabular-nums;font-weight:800;font-size:14px;text-align:center}
+
+  /* ---------- MODAL ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(3,16,12,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:50;opacity:0;transition:opacity .25s}
+  .overlay.on{display:flex;opacity:1}
+  .modal{
+    width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:20px;
+    background:radial-gradient(540px 240px at 90% -60px,var(--gold-soft),transparent 60%),linear-gradient(180deg,var(--panel-2),var(--pitch-2));
+    border:1px solid var(--gold);box-shadow:var(--shadow);padding:26px;transform:translateY(14px) scale(.98);transition:transform .28s cubic-bezier(.2,.8,.2,1)
+  }
+  .overlay.on .modal{transform:none}
+  .modal .x{position:absolute;top:16px;inset-inline-start:18px}
+  .mh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .modal .mname{font-family:'Suez One',serif;font-size:40px;line-height:1;color:#fff;margin:0}
+  .modal .mmeta{color:var(--sage);font-size:14px;margin-top:6px}
+  .closeb{appearance:none;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);color:var(--cream);border-radius:10px;width:34px;height:34px;font-size:18px;cursor:pointer;line-height:1}
+  .closeb:hover{border-color:var(--gold);color:var(--gold)}
+  .mtiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+  .mtile{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:13px;padding:13px 14px}
+  .mtile .mv{font-family:'Suez One',serif;font-size:30px;line-height:1;color:var(--cream)}
+  .mtile .ml{color:var(--sage);font-size:12.5px;margin-top:6px}
+  .mtile .mrk{float:left;font-size:11px;font-weight:800;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold);padding:2px 7px;border-radius:99px}
+  .mtile.bad .mv{color:var(--verm)}
+  .msub{font-weight:800;color:var(--gold);font-size:13px;letter-spacing:1px;margin:6px 0 10px}
+  .medals-list{display:flex;flex-direction:column;gap:8px}
+  .mrow{display:flex;align-items:center;gap:10px;font-size:14.5px}
+  .mrow .where{color:var(--sage)}
+  .empty{color:var(--sage-dim);font-size:14px}
+  .side{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px}
+  .side div{flex:1;min-width:130px}
+  .side .sv{font-family:'Suez One',serif;font-size:26px;color:var(--cream)}
+  .side .sl{color:var(--sage);font-size:12.5px}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:40px 0 60px;color:var(--sage);font-size:13.5px}
+  footer .notes{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:560px}
+  footer .notes b{color:var(--cream)}
+  footer ul{margin:8px 0 0;padding-inline-start:18px}
+  footer li{margin:3px 0}
+  .madeby{margin-top:22px;font-size:12.5px;color:var(--sage-dim)}
+
+  .tap{cursor:pointer}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span> אליפות הניחושים · יורו ומונדיאל</span>
+    <h1 class="title">טוטו החברים</h1>
+    <p class="lede">שתים־עשרה שנים, שבעה טורנירים גדולים וקבוצת חברים שלא מפסיקה להתערב.
+      <b>2012–2024</b> · כל הניצחונות, הפספוסים והזכייה הכי טרייה — במקום אחד.</p>
+
+    <div class="hero-grid">
+      <div class="scoreboard">
+        <div class="stat"><div class="v num" data-count="12">0</div><div class="l">שנים</div></div>
+        <div class="stat"><div class="v num" data-count="7">0</div><div class="l">טורנירים</div></div>
+        <div class="stat"><div class="v num" data-count="12">0</div><div class="l">מתמודדים</div></div>
+      </div>
+
+      <div class="champ-card">
+        <span class="ribbon">★ האלוף המכהן</span>
+        <div class="who tap" data-player="ערן">ערן</div>
+        <div class="where">זוכה <b style="color:var(--cream)">יורו 2024</b> · האליפות האחרונה</div>
+        <div class="crowns">
+          <span class="pill gold">2 תארים · ניצן גבאי</span>
+          <span class="pill gold">2 תארים · פרגר</span>
+        </div>
+        <svg class="trophy" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4">
+          <path d="M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>
+          <path d="M10 13.5V16M14 13.5V16M8 20h8M9 20l.5-4h5l.5 4"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- HONOR ROLL -->
+<section id="titles">
+  <div class="wrap">
+    <div class="sec-head"><span class="idx num">01</span><h2>טבלת הזוכים</h2></div>
+    <p class="sec-sub">כל מי שהרים את הגביע לפחות פעם אחת ב־12 השנים האחרונות. שני שיאנים חולקים את הצמרת עם שני תארים כל אחד.</p>
+    <div class="rule"></div>
+    <div class="honor" id="honorRoll"></div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head"><span class="idx num">02</span><h2>קו הזמן של הטורנירים</h2></div>
+    <p class="sec-sub">שבע אליפויות, מהאחרונה לראשונה. לחיצה על שם פותחת את כרטיס המתמודד. גוללו לצדדים לכל ההיסטוריה.</p>
+    <div class="rule"></div>
+    <div class="timeline-wrap">
+      <div class="spine"></div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section id="board">
+  <div class="wrap">
+    <div class="sec-head"><span class="idx num">03</span><h2>טבלת כל הזמנים</h2></div>
+    <p class="sec-sub">דירוג המתמודדים לפי המדד הנבחר, מצטבר על פני כל הטורנירים. עברו בין המדדים, או הציגו לפי אחוז מהמשחקים כדי להשוות בהוגנות בין מי ששיחק יותר ופחות.</p>
+    <div class="rule"></div>
+
+    <div class="tabs" role="tablist" id="tabs"></div>
+
+    <div class="lb-toolbar">
+      <div class="hint" id="metricHint"></div>
+      <div class="toggle" role="group" aria-label="אופן הצגה">
+        <button id="modeAbs" aria-pressed="true">מספרים</button>
+        <button id="modeRate" aria-pressed="false">אחוז מהמשחקים</button>
+      </div>
+    </div>
+
+    <div class="board" id="lbBoard"></div>
+    <div class="legend">
+      <span><i style="background:var(--gold)"></i> שיאן המדד</span>
+      <span><i style="background:var(--sage)"></i> שאר המתמודדים</span>
+      <span>לחיצה על שורה פותחת כרטיס מלא</span>
+    </div>
+  </div>
+</section>
+
+<!-- PREDICTIONS -->
+<section id="predictions">
+  <div class="wrap">
+    <div class="sec-head"><span class="idx num">04</span><h2>ניחושי האליפות</h2></div>
+    <p class="sec-sub">מעבר לתוצאות המשחקים, כל אחד מנחש מראש מי תזכה באליפות ומי יהיה מלך השערים. הנה מי קלע הכי הרבה בול.</p>
+    <div class="rule"></div>
+    <div class="preds">
+      <div class="predcard">
+        <h3>פגיעה בקבוצה הזוכה</h3>
+        <div class="ph">מספר הפעמים שניחשו נכון את אלופת הטורניר</div>
+        <div id="predChamp"></div>
+      </div>
+      <div class="predcard">
+        <h3>פגיעה במלך השערים</h3>
+        <div class="ph">מספר הפעמים שניחשו נכון את מלך השערים של הטורניר</div>
+        <div id="predScorer"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="notes">
+      <b>הערות</b>
+      <ul>
+        <li>ניצן גבאי לא השתתף ביורו 2024</li>
+        <li>רוזוב לא השתתף במונדיאל 2014</li>
+        <li>יאיר לא השתתף ביורו 2012</li>
+      </ul>
+    </div>
+    <div class="madeby">הנתונים נלקחו מטבלת ההתערבויות של הקבוצה · עיבוד אינטראקטיבי לדפדפן</div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="modal" id="modal" style="position:relative">
+    <button class="closeb x" id="modalClose" aria-label="סגירה">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ---------------- DATA (verbatim from the workbook) ---------------- */
+const TOURNAMENTS = [
+  {name:'יורו 2024',    year:'2024', kind:'יורו',   mon:false, places:['ערן','אורי','שחורי']},
+  {name:'מונדיאל 2022', year:'2022', kind:'מונדיאל', mon:true,  places:['אלוניס','יאיר','שחורי']},
+  {name:'יורו 2021',    year:'2021', kind:'יורו',   mon:false, places:['פרגר','אורי','רוניקו']},
+  {name:'מונדיאל 2018', year:'2018', kind:'מונדיאל', mon:true,  places:['ניצן גבאי','אלוניס','אורי']},
+  {name:'יורו 2016',    year:'2016', kind:'יורו',   mon:false, places:['ניצן גבאי','גרינברג','אורי']},
+  {name:'מונדיאל 2014', year:'2014', kind:'מונדיאל', mon:true,  places:['פרגר','שחורי','גרינברג']},
+  {name:'יורו 2012',    year:'2012', kind:'יורו',   mon:false, places:['דני','גרינברג','רוזוב']},
+];
+
+// exact = תוצאה מדויקת, direction = תוצאה רגילה, notzero = לא אפס, zeros = אפס מאופס
+const STATS = {
+  'אלוניס':   {exact:45, direction:145, notzero:190, zeros:182, champ:1, scorer:1},
+  'פרגר':     {exact:43, direction:140, notzero:183, zeros:190, champ:0, scorer:2},
+  'שחורי':    {exact:40, direction:146, notzero:186, zeros:187, champ:2, scorer:2},
+  'גרינברג':  {exact:39, direction:141, notzero:180, zeros:193, champ:2, scorer:0},
+  'ניצן גבאי':{exact:37, direction:127, notzero:164, zeros:158, champ:1, scorer:0},
+  'אורי':     {exact:36, direction:137, notzero:173, zeros:169, champ:0, scorer:1},
+  'יאיר':     {exact:36, direction:120, notzero:155, zeros:186, champ:1, scorer:2},
+  'דני':      {exact:36, direction:140, notzero:176, zeros:197, champ:1, scorer:1},
+  'ערן':      {exact:34, direction:135, notzero:169, zeros:204, champ:0, scorer:0},
+  'רוניקו':   {exact:33, direction:148, notzero:181, zeros:192, champ:1, scorer:0},
+  'רוזוב':    {exact:30, direction:115, notzero:145, zeros:165, champ:0, scorer:1},
+  'רון ויצמן':{exact:19, direction:82,  notzero:101, zeros:127, champ:1, scorer:0},
+};
+
+/* ---------------- DERIVED ---------------- */
+const PLAYERS = Object.keys(STATS);
+const data = {}; // name -> full record
+PLAYERS.forEach(n=>{
+  const s = STATS[n];
+  const total = s.notzero + s.zeros;
+  data[n] = {name:n, ...s, total, titles:0, podiums:[]};
+});
+TOURNAMENTS.forEach(t=>{
+  t.places.forEach((nm,i)=>{
+    if(!data[nm]) return;
+    if(i===0) data[nm].titles++;
+    data[nm].podiums.push({tournament:t.name, place:i+1});
+  });
+});
+
+const METRICS = [
+  {key:'exact',     label:'תוצאה מדויקת', icon:'target', better:'high', color:'var(--gold)',
+   hint:'מספר המשחקים שבהם ניחשו את <b>התוצאה המדויקת</b> — הפגיעה השווה הכי הרבה.'},
+  {key:'direction', label:'כיוון נכון',   icon:'compass', better:'high', color:'var(--sky)',
+   hint:'מספר המשחקים שבהם ניחשו נכון את <b>הכיוון</b> (מנצחת או תיקו) בלי לפגוע בתוצאה המדויקת.'},
+  {key:'notzero',   label:'משחקים עם נקודות', icon:'check', better:'high', color:'var(--sage)',
+   hint:'משחקים שבהם נצברה נקודה כלשהי — <b>מדויקת ועוד כיוון נכון</b> יחד.'},
+  {key:'zeros',     label:'פספוסים', icon:'x', better:'low', color:'var(--verm)',
+   hint:'משחקים שהסתיימו ב<b>אפס נקודות</b>. כאן בול ארוך = פחות טוב.'},
+];
+const metricIndex = {exact:0,direction:1,notzero:2,zeros:3};
+
+/* ---------------- HELPERS ---------------- */
+const $ = s=>document.querySelector(s);
+const reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function rankFor(metricKey){
+  const better = METRICS[metricIndex[metricKey]].better;
+  const arr = PLAYERS.slice().sort((a,b)=>{
+    const va=data[a][metricKey], vb=data[b][metricKey];
+    return better==='high' ? vb-va : va-vb;
+  });
+  const r={};
+  arr.forEach((n,i)=>r[n]=i+1);
+  return r;
+}
+const ICONS = {
+  target:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>',
+  compass:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11l4.5-2.5Z"/></svg>',
+  check:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5 9.5 18 20 6"/></svg>',
+  x:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6 18 18M18 6 6 18"/></svg>',
+};
+
+/* ---------------- HERO COUNT-UP ---------------- */
+function countUp(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const target = +el.dataset.count;
+    if(reduceMotion){el.textContent=target;return;}
+    const dur=900, t0=performance.now();
+    function step(t){
+      const p=Math.min(1,(t-t0)/dur);
+      el.textContent = Math.round(target*(1-Math.pow(1-p,3)));
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ---------------- HONOR ROLL ---------------- */
+function renderHonor(){
+  const wrap=$('#honorRoll');
+  const champs = PLAYERS.filter(n=>data[n].titles>0)
+    .sort((a,b)=>data[b].titles-data[a].titles || data[b].notzero-data[a].notzero);
+  const maxT = Math.max(...champs.map(n=>data[n].titles));
+  wrap.innerHTML = champs.map(n=>{
+    const d=data[n];
+    const lead = d.titles===maxT;
+    const stars = Array.from({length:d.titles},()=>'<svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 2l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.8 6.1 20.8l1.2-6.6L2.5 9l6.6-.9L12 2z"/></svg>').join('');
+    const yrs = d.podiums.filter(p=>p.place===1).map(p=>p.tournament).join(' · ');
+    return `<button class="htile tap ${lead?'lead':''}" data-player="${n}">
+      ${lead?'<svg class="crown" width="20" height="20" viewBox="0 0 24 24" fill="var(--gold)"><path d="M3 7l4 4 5-7 5 7 4-4-2 12H5L3 7z"/></svg>':''}
+      <div class="nm">${n}</div>
+      <div class="ti">${d.titles} ${d.titles===1?'תואר':'תארים'} · ${yrs}</div>
+      <div class="stars">${stars}</div>
+    </button>`;
+  }).join('');
+}
+
+/* ---------------- TIMELINE ---------------- */
+function renderTimeline(){
+  const el=$('#timeline');
+  el.innerHTML = TOURNAMENTS.map(t=>{
+    const rows = t.places.map((nm,i)=>`
+      <button class="prow tap" data-player="${nm}">
+        <span class="medal m${i+1}">${i+1}</span><span class="pn">${nm}</span>
+      </button>`).join('');
+    return `<div class="tcard">
+      <div class="yr num">${t.year}</div>
+      <span class="kind ${t.mon?'mon':''}">${t.kind}</span>
+      <div class="podium">${rows}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------------- LEADERBOARD ---------------- */
+let curMetric='exact', curMode='abs';
+const ROW_H = 50, ROW_GAP = 8;
+
+function renderTabs(){
+  const el=$('#tabs');
+  el.innerHTML = METRICS.map((m,i)=>`
+    <button class="tab" role="tab" data-metric="${m.key}" aria-selected="${m.key===curMetric}">
+      ${ICONS[m.icon]} ${m.label}
+    </button>`).join('');
+}
+
+function buildBoard(){
+  const board=$('#lbBoard');
+  board.innerHTML = PLAYERS.map(n=>`
+    <button class="lrow tap" id="row-${encodeURIComponent(n)}" data-player="${n}">
+      <span class="rk num"></span>
+      <span class="who">${n}</span>
+      <span class="track"><span class="fill"></span></span>
+      <span class="val num"></span>
+    </button>`).join('');
+  board.style.height = (PLAYERS.length*ROW_H + (PLAYERS.length-1)*ROW_GAP) + 'px';
+}
+
+function updateBoard(animate){
+  const m = METRICS[metricIndex[curMetric]];
+  const useRate = curMode==='rate';
+  // values
+  const vals = {};
+  PLAYERS.forEach(n=>{
+    vals[n] = useRate ? (data[n][curMetric]/data[n].total*100) : data[n][curMetric];
+  });
+  // NOTE: bar length always reflects the metric value (longer = more of the named thing).
+  // Ranking: "best" on top. For 'low' metrics best = fewest, but we still want the
+  // record-holder of that metric (most misses) framed clearly, so we sort by value desc
+  // for high metrics and asc for low metrics.
+  const sorted = PLAYERS.slice().sort((a,b)=>{
+    return m.better==='high' ? vals[b]-vals[a] : vals[a]-vals[b];
+  });
+  const maxV = Math.max(...PLAYERS.map(n=>vals[n]));
+
+  sorted.forEach((n,i)=>{
+    const row = document.getElementById('row-'+encodeURIComponent(n));
+    const y = i*(ROW_H+ROW_GAP);
+    row.style.transform = `translateY(${y}px)`;
+    row.classList.toggle('top1', i===0);
+    row.querySelector('.rk').textContent = (i+1);
+    const fill = row.querySelector('.fill');
+    const valEl = row.querySelector('.val');
+    const pct = maxV>0 ? (vals[n]/maxV*100) : 0;
+    fill.style.background = m.color;
+    if(animate && !reduceMotion){
+      fill.style.width='0%';
+      // force reflow then set
+      requestAnimationFrame(()=>{ fill.style.width = pct.toFixed(1)+'%'; });
+    } else {
+      fill.style.width = pct.toFixed(1)+'%';
+    }
+    valEl.textContent = useRate ? vals[n].toFixed(1)+'%' : vals[n];
+    valEl.style.color = m.better==='low' ? 'var(--verm)' : (i===0?'var(--gold)':'var(--cream)');
+  });
+  $('#metricHint').innerHTML = m.hint + (useRate? ' <b>(אחוז מתוך כלל משחקיו של המתמודד)</b>':'');
+}
+
+/* ---------------- PREDICTIONS ---------------- */
+function renderPred(targetId, key){
+  const el=$('#'+targetId);
+  const arr = PLAYERS.slice().sort((a,b)=>data[b][key]-data[a][key] || data[b].notzero-data[a].notzero);
+  const max = Math.max(...arr.map(n=>data[n][key]), 1);
+  el.innerHTML = arr.map(n=>{
+    const v=data[n][key];
+    return `<button class="pbar tap ${v===0?'zero':''}" data-player="${n}" style="appearance:none;border:0;background:none;color:inherit;font:inherit;width:100%;cursor:pointer;text-align:start">
+      <span class="nm">${n}</span>
+      <span class="pt"><span class="pf" data-w="${(v/max*100).toFixed(1)}" style="width:0%"></span></span>
+      <span class="pc">${v}</span>
+    </button>`;
+  }).join('');
+}
+
+/* ---------------- MODAL ---------------- */
+const ranks = {
+  exact:rankFor('exact'), direction:rankFor('direction'),
+  notzero:rankFor('notzero'), zeros:rankFor('zeros')
+};
+const ordinalLabel = {1:'מקום ראשון',2:'מקום שני',3:'מקום שלישי'};
+
+function openPlayer(name){
+  const d=data[name]; if(!d) return;
+  const body=$('#modalBody');
+  const titlesTxt = d.titles>0
+    ? `${d.titles} ${d.titles===1?'תואר אליפות':'תארי אליפות'}`
+    : 'ללא תארים';
+  const totalPodiums = d.podiums.length;
+  const tile = (val,lbl,rkKey,bad)=>{
+    const r = ranks[rkKey][name];
+    return `<div class="mtile ${bad?'bad':''}">
+      <span class="mrk">#${r}</span>
+      <div class="mv num">${val}</div><div class="ml">${lbl}</div>
+    </div>`;
+  };
+  const podiumRows = d.podiums
+    .slice()
+    .sort((a,b)=> a.place-b.place || b.tournament.localeCompare(a.tournament))
+    .map(p=>`<div class="mrow"><span class="medal m${p.place}">${p.place}</span>
+       <span>${ordinalLabel[p.place]}</span><span class="where">· ${p.tournament}</span></div>`).join('');
+
+  body.innerHTML = `
+    <div class="mh">
+      <div>
+        <h3 class="mname" id="mName">${name}</h3>
+        <div class="mmeta">${titlesTxt} · ${totalPodiums} ${totalPodiums===1?'הופעה':'הופעות'} על הפודיום · ${d.total} משחקים</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        ${Array.from({length:d.titles},()=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 2l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.8 6.1 20.8l1.2-6.6L2.5 9l6.6-.9L12 2z"/></svg>').join('')}
+      </div>
+    </div>
+
+    <div class="mtiles">
+      ${tile(d.exact,'תוצאה מדויקת','exact',false)}
+      ${tile(d.direction,'כיוון נכון','direction',false)}
+      ${tile(d.notzero,'משחקים עם נקודות','notzero',false)}
+      ${tile(d.zeros,'פספוסים','zeros',true)}
+    </div>
+
+    <div class="side">
+      <div><div class="sv num">${(d.notzero/d.total*100).toFixed(1)}%</div><div class="sl">אחוז משחקים עם נקודות</div></div>
+      <div><div class="sv num">${d.champ}</div><div class="sl">פגיעות בקבוצה הזוכה</div></div>
+      <div><div class="sv num">${d.scorer}</div><div class="sl">פגיעות במלך השערים</div></div>
+    </div>
+
+    <div class="msub">הופעות על הפודיום</div>
+    <div class="medals-list">${podiumRows || '<div class="empty">טרם עלה לפודיום באחד הטורנירים.</div>'}</div>
+  `;
+  const ov=$('#overlay');
+  ov.classList.add('on');
+  $('#modalClose').focus();
+}
+function closeModal(){ $('#overlay').classList.remove('on'); }
+
+/* ---------------- WIRING ---------------- */
+function wire(){
+  // global player-open via delegation
+  document.body.addEventListener('click', e=>{
+    const t = e.target.closest('[data-player]');
+    if(t){ openPlayer(t.dataset.player); }
+  });
+  // tabs
+  $('#tabs').addEventListener('click', e=>{
+    const b=e.target.closest('.tab'); if(!b) return;
+    curMetric=b.dataset.metric;
+    document.querySelectorAll('#tabs .tab').forEach(x=>x.setAttribute('aria-selected', x===b));
+    updateBoard(true);
+  });
+  // mode toggle
+  $('#modeAbs').addEventListener('click', ()=>{ setMode('abs'); });
+  $('#modeRate').addEventListener('click', ()=>{ setMode('rate'); });
+  function setMode(m){
+    curMode=m;
+    $('#modeAbs').setAttribute('aria-pressed', m==='abs');
+    $('#modeRate').setAttribute('aria-pressed', m==='rate');
+    updateBoard(true);
+  }
+  // modal close
+  $('#modalClose').addEventListener('click', closeModal);
+  $('#overlay').addEventListener('click', e=>{ if(e.target.id==='overlay') closeModal(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+}
+
+/* ---------------- REVEAL ON SCROLL ---------------- */
+function observeReveal(){
+  const board=$('#board');
+  const io=new IntersectionObserver((ents)=>{
+    ents.forEach(en=>{ if(en.isIntersecting){ updateBoard(true); io.unobserve(en.target); } });
+  },{threshold:.2});
+  io.observe(board);
+
+  // predictions bars
+  const pio=new IntersectionObserver((ents)=>{
+    ents.forEach(en=>{
+      if(en.isIntersecting){
+        en.target.querySelectorAll('.pf').forEach(f=>{ f.style.width=f.dataset.w+'%'; });
+        pio.unobserve(en.target);
+      }
+    });
+  },{threshold:.15});
+  pio.observe($('#predictions'));
+}
+
+/* ---------------- INIT ---------------- */
+renderHonor();
+renderTimeline();
+renderTabs();
+buildBoard();
+updateBoard(false);     // place rows immediately (no anim) so layout is correct
+renderPred('predChamp','champ');
+renderPred('predScorer','scorer');
+wire();
+countUp();
+observeReveal();
+</script>
+</body>
+</html>
